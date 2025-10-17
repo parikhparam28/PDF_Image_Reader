@@ -7,16 +7,16 @@ from PIL import Image
 reader = easyocr.Reader(['en', 'hi'])
 
 def ocr_from_image(image_path):
-    print(f"Performing OCR on image: {image_path}")
+    print(f"Extracting text from Image")
     results = reader.readtext(image_path)
 
     for(bbox, text, prob) in results:
-        print(f"Detected text: {text}, Confidence: {prob :.2f}")
+        print(f"Detected text: {text} (Confidence: {prob :.2f})")
 
     return results
 
 def ocr_from_pdf(pdf_path):
-    print(f"\n -- Processing PDF : {pdf_path} -- \n")
+    print(f"\n -- Processing PDF -- \n")
 
     try: 
         images = convert_from_path(pdf_path)
@@ -44,7 +44,6 @@ if ext in ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']:
     print(f"Extracting data from image file")
     ocr_from_image(path)
 elif ext == '.pdf':
-    print(f"Extracting data from PDF file")
     ocr_from_pdf(path)
 else:
     print("Unsupported file format. Please provide an image or PDF file.")

@@ -1,3 +1,4 @@
+import os
 import easyocr
 from pdf2image import convert_from_path
 import numpy as np
@@ -35,4 +36,15 @@ def ocr_from_pdf(pdf_path):
 
     return all_results
 
-ocr_from_pdf("Paste file location here")
+path = "/Users/paramparikh/Documents/Aimcat/AIMCAT 2018/aimcat2.pdf"
+ext = os.path.splitext(path)[1].lower()
+print(f"Verifying file at path: {path}")
+
+if ext in ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']:
+    print(f"Extracting data from image file")
+    ocr_from_image(path)
+elif ext == '.pdf':
+    print(f"Extracting data from PDF file")
+    ocr_from_pdf(path)
+else:
+    print("Unsupported file format. Please provide an image or PDF file.")
